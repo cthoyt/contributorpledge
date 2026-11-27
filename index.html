@@ -115,8 +115,76 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: normal;
 }
 
+header {
+    margin-top: 25px;
+    margin-bottom: 30px;
+    @media (max-width: 800px) {
+        margin-top: 15px;
+    }
+}
+
+main {
+    padding-bottom: 100px;
+}
+
+footer {
+    padding-block: 20px;
+    border-top: 1px solid var(--color-orange);
+    h3 {
+        font-family: var(--font-family-body);
+        font-size: var(--font-size-m);
+        line-height: var(--line-height-m);
+        font-variant-caps: small-caps;
+        font-feature-settings: "smcp";
+        text-transform: lowercase;
+    }
+    .footer-items {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        @media (max-width: 800px) {
+            text-align: center;
+        }
+    }
+    .initiators {
+        display: flex;
+        align-items: flex-end;
+        gap: 30px;
+        padding-bottom: 10px;
+        @media (max-width: 800px) {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+    }
+    a.initiator {
+        display: block;
+        img {
+            display: block;
+        }
+        &.initiator--lab {
+            img {
+                height: 40px;
+            }
+        }
+        &.initiator--ecosystems {
+            @media (max-width: 800px) {
+                padding-bottom: 6px;
+            }
+            img {
+                height: 30px;
+            }
+        }
+        &.initiator--pledge {
+            img {
+                height: 33px;
+            }
+        }
+    }
+}
+
 h1 {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     font-size: var(--font-size-xxl);
     line-height: var(--line-height-xxl);
     small {
@@ -155,9 +223,9 @@ a {
 }
 
 dl {
-    margin-block: 50px;
+    margin-block: 40px;
     dt {
-        margin-top: 50px;
+        margin-top: 40px;
         margin-bottom: 5px;
         font-size: var(--font-size-xl);
         line-height: var(--line-height-xl);
@@ -181,14 +249,6 @@ dl {
     padding-inline: 15px;
 }
 
-.pagepad {
-    margin-top: 25px;
-    margin-bottom: 120px;
-    @media (max-width: 800px) {
-        margin-top: 15px;
-    }
-}
-
 .text-filter {
     position: absolute;
     top: -9999px;
@@ -196,7 +256,6 @@ dl {
 
 .fleuron {
     max-width: 100%;
-    margin-block: 15px;
 }
 </style>
     </head>
@@ -212,8 +271,8 @@ dl {
                 </filter>
             </defs>
         </svg>
-        <div class="container pagepad">
-            <div>
+        <header>
+            <div class="container">
                 <h1>
                     <small>the</small>
                     Contributor
@@ -221,6 +280,10 @@ dl {
                     Pledge
                 </h1>
                 <img src="/images/medea.svg" class="fleuron">
+            </div>
+        </header>
+        <main>
+            <div class="container">
                 <p>
                     Below are some practices we have found essential in order to respectfully contribute to Open Source.
                 </p>
@@ -272,6 +335,22 @@ dl {
                     >maintainer burnout</a>.
                 </p>
             </div>
-        </div>
+        </main>
+        <footer>
+            <div class="container footer-items">
+                <h3>An initiative of</h3>
+                <div class="initiators">
+                    <a href="https://stewardshiplab.org" target="_blank" class="initiator initiator--lab">
+                        <img src="/images/lab.svg" alt="The Software Stewardship Lab logo">
+                    </a>
+                    <a href="https://stewardshiplab.org" target="_blank" class="initiator initiator--ecosystems">
+                        <img src="/images/ecosystems.svg" alt="The ecosyste.ms logo">
+                    </a>
+                    <a href="https://stewardshiplab.org" target="_blank" class="initiator initiator--pledge">
+                        <img src="/images/pledge.svg" alt="The Open Source Pledge logo">
+                    </a>
+                </div>
+            </div>
+        </footer>
     </body>
 </html>
