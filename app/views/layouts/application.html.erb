@@ -26,16 +26,36 @@
       <%= yield %>
     </main>
     <footer class="wrap">
+      <div class="footer-initiative">
+        <h4>An initiative of</h4>
+        <div class="initiators">
+          <a
+            href="https://stewardshiplab.org"
+            target="_blank"
+            class="initiator--lab"
+          >
+            <img src="/images/lab.svg" alt="The Software Stewardship Lab">
+          </a>
+          <a
+            href="https://ecosyste.ms"
+            target="_blank"
+            class="initiator--ecosystems"
+          >
+            <img src="/images/ecosystems.svg" alt="ecosyste.ms">
+          </a>
+          <a
+            href="https://opensourcepledge.com"
+            target="_blank"
+            class="initiator--pledge"
+          >
+            <img src="/images/pledge.svg" alt="The Open Source Pledge">
+          </a>
+        </div>
+      </div>
       <div class="footer-links">
-        <span>An initiative of</span>
         <%= link_to "Pledge versions", pledge_versions_path %>
         <%= link_to "API documentation", api_documentation_path %>
         <%= link_to "GitHub App for maintainers", github_app_path if GithubApp.install_url %>
-      </div>
-      <div class="partners">
-        <img src="/images/lab.svg" alt="The Software Stewardship Lab">
-        <img src="/images/ecosystems.svg" alt="ecosyste.ms">
-        <img src="/images/pledge.svg" alt="The Open Source Pledge">
       </div>
     </footer>
   </body>

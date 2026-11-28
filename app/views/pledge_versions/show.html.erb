@@ -12,7 +12,8 @@
   <article aria-label="Pledge text and signature">
     <img class="ornament" src="/images/medea.svg" alt="">
     <div id="guidelines"><%= render_pledge(@version.text) %></div>
-    <section id="sign" class="sign-panel">
+    <hr class="hr--double">
+    <section id="sign">
       <h2>Sign the pledge</h2>
       <p>By signing, you commit to these guidelines. Each project sets its own contribution requirements and decides which changes to accept.</p>
       <% if @version != @current_version %>
@@ -30,14 +31,14 @@
     <h2>Check a signature</h2>
     <p>Enter a contributor’s forge profile to check whether they have signed.</p>
     <%= render "lookups/form" %>
-    <hr>
+    <hr class="hr--tight">
     <p>Projects can link to the pledge in their contributing guide and encourage or require signing.</p>
     <%= link_to "Browse signatories", signatories_path %>
-    <hr>
+    <hr class="hr--tight">
     <% if GithubApp.install_url %>
       <p>The GitHub App shows whether the author of a pull request has signed the pledge. You can require a passing check before merging.</p>
       <%= link_to "Set up the GitHub App", github_app_path, class: "button" %>
-      <hr>
+      <hr class="hr--tight">
     <% end %>
     <%= link_to "Suggest a wording change on GitHub", "https://github.com/stewardshiplab/contributorpledge/blob/main/pledges/#{@version.number}.md" %>
   </aside>

@@ -66,7 +66,7 @@
     --border-radius: 2px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 730px) {
     :root {
         --font-size-xs: 15px;
         --font-size-s: 17px;
@@ -136,10 +136,6 @@ a {
     }
 }
 
-.masthead,
-nav,
-.footer-links,
-.partners,
 .page-links {
     display: flex;
     align-items: center;
@@ -148,6 +144,10 @@ nav,
 }
 
 nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
     font-size: var(--font-size-s);
     line-height: var(--line-height-s);
     @media (max-width: 730px) {
@@ -156,7 +156,11 @@ nav {
 }
 
 .masthead {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
     padding-block: 15px;
     border-bottom: 1px solid var(--color-warm-orange);
     @media (max-width: 730px) {
@@ -196,7 +200,7 @@ h1 {
 }
 
 h2 {
-    margin-top: 40px;
+    margin-top: 30px;
     margin-bottom: 5px;
     font-size: var(--font-size-l);
     line-height: var(--line-height-l);
@@ -273,12 +277,13 @@ p {
 button,
 input[type=submit] {
     display: inline-block;
+    margin-top: 5px;
+    padding: 8px 15px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
     background: var(--color-orange);
     color: var(--color-dark-orange);
     text-decoration: none;
-    border: 1px solid var(--color-orange);
-    border-radius: var(--border-radius);
-    padding: 8px 15px;
     cursor: pointer;
     &:hover {
         background: var(--color-light-orange);
@@ -325,14 +330,15 @@ input[type=submit] {
 }
 
 hr {
-    margin: 15px 0;
+    margin-block: 30px;
     border: 0;
     border-top: 1px solid var(--color-warm-orange);
-}
-
-.sign-panel {
-    border-top: 3px double var(--color-warm-orange);
-    padding-top: 5px;
+    &.hr--double {
+        border-top: 3px double var(--color-warm-orange);
+    }
+    &.hr--tight {
+        margin-block: 25px;
+    }
 }
 
 .page {
@@ -346,16 +352,17 @@ label {
     display: block;
     margin-top: 15px;
     margin-bottom: 5px;
+    font-style: italic;
 }
 
 input:not([type=submit],[type=hidden]) {
     display: block;
     width: 100%;
     max-width: 32rem;
+    margin-bottom: 20px;
     padding: 10px 15px;
-    margin-bottom: 15px;
-    border-radius: var(--border-radius);
     border: 1px solid var(--color-warm-orange);
+    border-radius: var(--border-radius);
     background: #301a16;
     color: var(--color-light-orange);
     font-size: var(--font-size-s);
@@ -397,31 +404,72 @@ code {
 }
 
 footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
     margin-top: 60px;
+    padding-block: 30px;
     border-top: 1px solid var(--color-warm-orange);
-    padding-top: 30px;
-    padding-bottom: 45px;
-}
-.footer-links {
-    font-size: var(--font-size-s);
-    line-height: var(--line-height-s);
-    margin-bottom: 15px;
-    gap: 15px;
-    span {
-        margin-right: auto;
+    @media (max-width: 730px) {
+        flex-direction: column;
     }
 }
 
-.partners {
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-s);
+    text-align: right;
     @media (max-width: 730px) {
-        gap: 15px;
+        text-align: left;
     }
-    img {
-        max-width: 31%;
-        height: 30px;
+}
+
+.footer-initiative {
+    h4 {
+        margin-bottom: 15px;
+        font-variant-caps: small-caps;
+        font-feature-settings: "smcp";
+        text-transform: lowercase;
+        color: var(--color-light-orange);
+        font-family: var(--font-body);
+    }
+    .initiators {
+        display: flex;
+        align-items: flex-end;
+        gap: 30px;
+        padding-bottom: 10px;
         @media (max-width: 730px) {
-            height: auto;
-            max-height: 25px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        a {
+            display: block;
+            img {
+                display: block;
+            }
+            &.initiator--lab {
+                img {
+                    height: 40px;
+                }
+            }
+            &.initiator--ecosystems {
+                @media (max-width: 800px) {
+                    padding-bottom: 6px;
+                }
+                img {
+                    height: 30px;
+                }
+            }
+            &.initiator--pledge {
+                img {
+                    height: 33px;
+                }
+            }
         }
     }
 }
