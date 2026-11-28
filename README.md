@@ -1,8 +1,8 @@
 # [The Contributor Pledge](https://contributorpledge.com)
 
-The Contributor Pledge is a public commitment to respect maintainers' time and attention when contributing to open source. This is the site where contributors sign it and maintainers check who has signed. It is an initiative of the Software Stewardship Lab, ecosyste.ms and the Open Source Pledge.
+The Contributor Pledge is a public commitment to respect maintainers' time and attention when contributing to Open Source. This is the site where contributors sign it and maintainers check who has signed. It is an initiative of the Software Stewardship Lab, ecosyste.ms and the Open Source Pledge.
 
-Most open source projects are maintained by unpaid volunteers, and every pull request adds to their workload. The pledge is seven short guidelines for contributing with that in mind, such as reading a project's contribution rules and following its LLM policy. The full text is in [`pledges/1.0.0.md`](pledges/1.0.0.md).
+Most Open Source projects are maintained by unpaid volunteers, and every pull request adds to their workload. The pledge is seven short guidelines for contributing with that in mind, such as reading a project's contribution rules and following its LLM policy. The full text is in [`pledges/1.0.0.md`](pledges/1.0.0.md).
 
 Sign in with GitHub or an email link, read the pledge and sign it. GitHub sign-in verifies your GitHub profile, and you can add GitLab, Codeberg and Gitea.com profiles by putting a one-time code in your public profile. You get a signature page to share, and maintainers can look up any profile URL on the site or through the [JSON API](public/openapi.yml) to see which version you signed and when. Maintainers choose whether their project encourages or requires signing. Your email address is used only for signing in, and you can withdraw your signature or delete your account at any time.
 
