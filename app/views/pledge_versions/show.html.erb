@@ -34,6 +34,11 @@
     <p>Projects can link to the pledge in their contributing guide and encourage or require signing.</p>
     <%= link_to "Browse signatories", signatories_path %>
     <hr>
+    <% if GithubApp.install_url %>
+      <p>The GitHub App shows whether the author of a pull request has signed the pledge. You can require a passing check before merging.</p>
+      <%= link_to "Set up the GitHub App", github_app_path, class: "button" %>
+      <hr>
+    <% end %>
     <%= link_to "Suggest a wording change on GitHub", "https://github.com/stewardshiplab/contributorpledge/blob/main/pledges/#{@version.number}.md" %>
   </aside>
 </div>

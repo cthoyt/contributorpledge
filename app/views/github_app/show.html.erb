@@ -1,0 +1,15 @@
+<% content_for :title, "GitHub App for maintainers" %>
+<section class="page">
+  <h1>Check the pledge on pull requests</h1>
+  <p>You can adopt the pledge by linking to it in your contributing guide. If you also want a signature check on GitHub, install the optional Contributor Pledge app and choose the repositories where it should run.</p>
+  <% if (url = GithubApp.install_url) %>
+    <p><%= link_to "Install the GitHub App", url, class: "button" %></p>
+  <% else %>
+    <p>GitHub App installation is unavailable on this site.</p>
+  <% end %>
+  <p>The app reads pull requests and writes a check named <strong>Contributor Pledge</strong>. It needs no access to repository contents. Each time someone opens, reopens or updates a pull request, the app looks up the author's GitHub account ID. A successful check links to their public signature.</p>
+  <p>If the check fails, follow its link to read and sign the pledge. Contributors who signed with email can link their GitHub profile in their pledge account. The check updates automatically, and you can also rerun it from the pull request's Checks tab.</p>
+  <h2>Require a signature before merging</h2>
+  <p>The check is advisory by default. To require it, let it run on a pull request first. In the repository settings, open <strong>Rules → Rulesets</strong> and edit an active branch ruleset that targets your merge branch. Enable <strong>Require status checks to pass</strong>, add <strong>Contributor Pledge</strong>, select the app as the source and save. You can also add the check to an existing branch protection rule.</p>
+  <p>The app skips bot-authored pull requests. If you require the check, those pull requests will wait for a result.</p>
+</section>

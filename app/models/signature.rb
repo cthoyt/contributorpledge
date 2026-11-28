@@ -2,6 +2,7 @@ class Signature < ApplicationRecord
   belongs_to :user
   belongs_to :pledge_version
   scope :active, -> { where(withdrawn_at: nil) }
+  after_create { user.refresh_github_checks }
 
   def self.page(number)
     ids = active.select(:id).order(id: :desc).offset((number - 1) * 50).limit(51)

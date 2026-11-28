@@ -30,7 +30,8 @@ SPDX-License-Identifier = "LicenseRef-Restricted"
 path = [
     ".dockerignore", ".github/**", ".gitignore", ".ruby-version",
     "Dockerfile", "Gemfile", "Gemfile.lock", "Procfile", "README.md", "REUSE.toml", "Rakefile",
-    "app/controllers/**", "app/helpers/**", "app/mailers/**", "app/models/**",
+    "app/controllers/**", "app/helpers/**", "app/jobs/**", "app/mailers/**", "app/models/**",
+    "app/views/github_app/**",
     "app/views/accounts/**", "app/views/api_documentation/**", "app/views/lookups/**", "app/views/magic_links/**",
     "app/views/pledge_versions/index.html.erb", "app/views/sessions/**", "app/views/signatories/**",
     "bin/**", "config.ru", "config/**", "db/**", "docker-compose.yml", "public/openapi.yml", "test/**",

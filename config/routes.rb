@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
   root "pledge_versions#current"
+  get "github-app", to: "github_app#show", as: :github_app
+  post "webhooks/github", to: "github_webhooks#create", as: :github_webhook
   get "api", to: "api_documentation#show", as: :api_documentation
   resources :pledge_versions, path: "pledge/versions", only: %i[index show], id: PledgeVersion::VERSION_PATTERN
   resources :signatories, only: %i[index show]

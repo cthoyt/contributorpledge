@@ -26,6 +26,7 @@
         <span>An initiative of</span>
         <%= link_to "Pledge versions", pledge_versions_path %>
         <%= link_to "API documentation", api_documentation_path %>
+        <%= link_to "GitHub App for maintainers", github_app_path if GithubApp.install_url %>
       </div>
       <div class="partners">
         <img src="/images/lab.svg" alt="The Software Stewardship Lab">

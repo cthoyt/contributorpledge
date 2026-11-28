@@ -16,13 +16,21 @@ Run `docker compose up -d --build`, then open `http://localhost:3000`. Rebuild a
 
 Read your email sign-in link with `docker compose exec app cat tmp/mail/YOUR_EMAIL_ADDRESS`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in a private `.env` file. Register `http://localhost:3000/auth/github/callback` as the callback and run `docker compose up -d app`.
 
-For native setup, install PostgreSQL and the Ruby in `.ruby-version`, then run `bundle install`, `bin/rails db:prepare` and `bin/rails server -p 3000`.
+For native setup, install PostgreSQL and the Ruby in `.ruby-version`, then run `bundle install`, `bin/rails db:prepare` and `bin/rails server`.
 
 ## Signature lookup
 
 Look up a profile with `https://contributorpledge.com/api/v1/lookup?profile_url=…`. For response fields, see the [API documentation](https://contributorpledge.com/api) or the [OpenAPI specification](public/openapi.yml).
 
 A forge can reassign a username after verification. If your project requires a signature, compare the contributor's numeric account ID from the forge event with the matching identity's `external_id` on the same host. The API returns the ID as a string.
+
+## GitHub App
+
+The optional GitHub App checks pull request authors against their verified GitHub IDs. Maintainers can find installation and required check instructions at `/github-app`.
+
+Register a public GitHub App, set its webhook URL to `https://APP_HOST/webhooks/github` and enter a webhook secret. Grant repository permissions **Pull requests: Read-only** and **Checks: Read and write**. Leave other permissions at their defaults. Subscribe to **Pull request**, **Check run** and **Check suite**. GitHub sends installation and repository access events automatically.
+
+Set `GITHUB_APP_ID`, `GITHUB_APP_SLUG` (the name in the app's installation URL), `GITHUB_APP_PRIVATE_KEY` (the generated RSA private key in PEM format) and `GITHUB_APP_WEBHOOK_SECRET`. Keep the existing OAuth credentials for contributor sign-in.
 
 ## Dokku
 

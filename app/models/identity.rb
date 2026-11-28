@@ -3,9 +3,15 @@ class Identity < ApplicationRecord
   belongs_to :user
   scope :verified, -> { where.not(verified_at: nil) }
   scope :named, ->(host, username) { where(host: host).where("lower(username) = ?", username.downcase) }
+  after_save :refresh_github_checks, if: -> { saved_change_to_verified_at&.include?(nil) }
+  after_destroy :refresh_github_checks, if: :verified_at?
 
   def profile_url
     "https://#{host}/#{username}"
+  end
+
+  def refresh_github_checks
+    GithubCheck.refresh_for_authors([external_id]) if host == "github.com" && (destroyed? || user.active_signature)
   end
 
   def self.begin_verification!(user, profile)
@@ -40,7 +46,7 @@ class Identity < ApplicationRecord
       if identity&.user_id && identity.user_id != user.id
         raise VerificationError, "This profile is already linked to another account."
       end
-      verified.named(host, username).where.not(external_id: external_id).update_all(verified_at: nil, updated_at: Time.current)
+      verified.named(host, username).where.not(external_id: external_id).lock.take&.update!(verified_at: nil)
       next unless identity || create_missing
 
       identity ||= new
