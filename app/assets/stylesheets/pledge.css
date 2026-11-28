@@ -151,7 +151,7 @@ h1 {
 }
 
 h2 {
-    margin-top: 30px;
+    margin-top: 35px;
     margin-bottom: 5px;
     font-size: var(--font-size-l);
     line-height: var(--line-height-l);
@@ -222,6 +222,10 @@ hr {
     &.hr--tight {
         margin-block: 25px;
     }
+}
+
+.spaced {
+    margin-block: 45px;
 }
 
 .page-links {

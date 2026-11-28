@@ -1,12 +1,17 @@
 <% content_for :title, "Public signature" %>
-<section class="page"><h1>Public signature</h1>
-<p>Signed <%= link_to "version #{@signature.pledge_version.number}", pledge_version_path(@signature.pledge_version) %> of the Contributor Pledge on <%= @signature.signed_at.utc.to_fs(:long) %> UTC.</p>
-<h2>Verified profiles</h2>
-<% if @signature.user.verified_identities.any? %>
-  <ul class="records"><% @signature.user.verified_identities.each do |identity| %>
-    <li><%= link_to identity.profile_url, identity.profile_url, rel: "me" %></li>
-  <% end %></ul>
-<% else %><p>This contributor signed without a public forge profile.</p><% end %>
-<h2>Share this signature</h2>
-<%= link_to signatory_url(@signature), signatory_path(@signature), class: "share" %>
+<section class="page">
+  <h1>Public signature</h1>
+  <p>Signed <%= link_to "version #{@signature.pledge_version.number}", pledge_version_path(@signature.pledge_version) %> of the Contributor Pledge on <%= @signature.signed_at.utc.to_fs(:long) %> UTC.</p>
+  <section class="spaced">
+    <h2>Verified profiles</h2>
+    <% if @signature.user.verified_identities.any? %>
+      <ul class="records"><% @signature.user.verified_identities.each do |identity| %>
+        <li><%= link_to identity.profile_url, identity.profile_url, rel: "me" %></li>
+      <% end %></ul>
+    <% else %><p>This contributor signed without a public forge profile.</p><% end %>
+  </section>
+  <section class="spaced">
+    <h2>Share this signature</h2>
+    <%= link_to signatory_url(@signature), signatory_path(@signature), class: "share" %>
+  </section>
 </section>
