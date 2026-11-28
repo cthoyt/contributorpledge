@@ -244,6 +244,11 @@ p {
             margin-bottom: 15px;
             font-size: var(--font-size-xl);
             line-height: var(--line-height-xl);
+            @media (max-width: 800px) {
+                margin-bottom: 10px;
+                font-size: var(--font-size-l);
+                line-height: var(--line-height-l);
+            }
         }
     }
 }
