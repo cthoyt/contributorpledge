@@ -246,7 +246,7 @@ p {
             font-size: var(--font-size-xl);
             line-height: var(--line-height-xl);
             @media (max-width: 800px) {
-                margin-bottom: 10px;
+                margin-bottom: 5px;
                 font-size: var(--font-size-l);
                 line-height: var(--line-height-l);
             }
