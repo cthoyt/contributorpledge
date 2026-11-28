@@ -136,6 +136,94 @@ a {
     }
 }
 
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: normal;
+    color: var(--color-orange);
+}
+
+h1 {
+    margin-bottom: 35px;
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+    text-wrap: balance;
+}
+
+h2 {
+    margin-top: 30px;
+    margin-bottom: 5px;
+    font-size: var(--font-size-l);
+    line-height: var(--line-height-l);
+    text-wrap: balance;
+}
+
+p {
+    margin-block: 15px;
+    &:first-child {
+        margin-top: 0;
+    }
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.button,
+button,
+input[type=submit] {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: var(--color-orange);
+    color: var(--color-dark-orange);
+    text-decoration: none;
+    cursor: pointer;
+    &:hover {
+        background: var(--color-light-orange);
+    }
+    &.secondary {
+        background: transparent;
+        color: var(--color-orange);
+    }
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+input:not([type=submit],[type=hidden]) {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border: 1px solid var(--color-warm-orange);
+    border-radius: var(--border-radius);
+    background: #301a16;
+    color: var(--color-light-orange);
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-s);
+    &::placeholder {
+        color: #c79a83;
+    }
+}
+
+hr {
+    margin-block: 30px;
+    border: 0;
+    border-top: 1px solid var(--color-warm-orange);
+    &.hr--double {
+        border-top: 3px double var(--color-warm-orange);
+    }
+    &.hr--tight {
+        margin-block: 25px;
+    }
+}
+
 .page-links {
     display: flex;
     align-items: center;
@@ -184,38 +272,6 @@ nav {
     border: 1px solid var(--color-warm-orange);
     padding: 5px 15px;
     border-radius: var(--border-radius);
-}
-
-h1, h2, h3, h4, h5, h6 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: normal;
-    color: var(--color-orange);
-}
-
-h1 {
-    margin-bottom: 35px;
-    font-size: var(--font-size-xl);
-    line-height: var(--line-height-xl);
-    text-wrap: balance;
-}
-
-h2 {
-    margin-top: 30px;
-    margin-bottom: 5px;
-    font-size: var(--font-size-l);
-    line-height: var(--line-height-l);
-    text-wrap: balance;
-}
-
-p {
-    margin-block: 15px;
-    &:first-child {
-        margin-top: 0;
-    }
-    &:last-child {
-        margin-bottom: 0;
-    }
 }
 
 .hero {
@@ -279,26 +335,6 @@ p {
     }
 }
 
-.button,
-button,
-input[type=submit] {
-    display: inline-block;
-    padding: 8px 15px;
-    border: 1px solid var(--color-orange);
-    border-radius: var(--border-radius);
-    background: var(--color-orange);
-    color: var(--color-dark-orange);
-    text-decoration: none;
-    cursor: pointer;
-    &:hover {
-        background: var(--color-light-orange);
-    }
-    &.secondary {
-        background: transparent;
-        color: var(--color-orange);
-    }
-}
-
 .pledge-layout {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
@@ -338,47 +374,11 @@ input[type=submit] {
     }
 }
 
-hr {
-    margin-block: 30px;
-    border: 0;
-    border-top: 1px solid var(--color-warm-orange);
-    &.hr--double {
-        border-top: 3px double var(--color-warm-orange);
-    }
-    &.hr--tight {
-        margin-block: 25px;
-    }
-}
-
 .page {
     max-width: 44rem;
     min-height: 45vh;
     padding-top: 45px;
     overflow-wrap: anywhere;
-}
-
-label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 5px;
-    font-style: italic;
-}
-
-input:not([type=submit],[type=hidden]) {
-    display: block;
-    width: 100%;
-    max-width: 32rem;
-    margin-bottom: 20px;
-    padding: 10px 15px;
-    border: 1px solid var(--color-warm-orange);
-    border-radius: var(--border-radius);
-    background: #301a16;
-    color: var(--color-light-orange);
-    font-size: var(--font-size-s);
-    line-height: var(--line-height-s);
-}
-input::placeholder {
-    color: #c79a83;
 }
 
 .records {
@@ -397,7 +397,6 @@ input::placeholder {
     padding: 15px 0;
 }
 
-
 .flash {
     padding: 15px;
     background: #3e251c;
@@ -409,7 +408,8 @@ input::placeholder {
 }
 
 code {
-    font-size: .84em;
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-s);
 }
 
 footer {
