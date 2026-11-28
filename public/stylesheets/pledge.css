@@ -71,7 +71,7 @@
         --font-size-xs: 15px;
         --font-size-s: 17px;
         --font-size-m: 22px;
-        --font-size-l: 21px;
+        --font-size-l: 26px;
         --font-size-xl: 40px;
         --font-size-xxl: 65px;
 
@@ -317,7 +317,7 @@ input[type=submit] {
 
 .side-panel {
     align-self: start;
-    padding: 20px;
+    padding: 25px;
     border: 1px solid var(--color-warm-orange);
     font-size: var(--font-size-s);
     line-height: var(--line-height-s);
