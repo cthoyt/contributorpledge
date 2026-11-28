@@ -768,7 +768,7 @@
      inkscape:window-maximized="0"
      inkscape:current-layer="svg9" />
   <rect
-     style="display:inline;fill:#21100f;fill-opacity:1;stroke:#ff852e;stroke-width:3;stroke-dasharray:none;stroke-opacity:1"
+     style="display:inline;fill:#21100f;fill-opacity:1;stroke:#ff852e;stroke-width:0;stroke-dasharray:none;stroke-opacity:1"
      id="rect11"
      width="1200"
      height="630"
@@ -1065,7 +1065,7 @@
      xml:space="preserve"
      id="text2"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:37.3333px;line-height:1.1;font-family:'PP Editorial Old';-inkscape-font-specification:'PP Editorial Old';writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect2);display:inline;fill:#ff852e;fill-opacity:1"
-     transform="translate(-22.56184,65.96839)"><tspan
+     transform="translate(-22.56184,69.96839)"><tspan
        x="122.33789"
        y="371.11971"
        id="tspan10"><tspan
