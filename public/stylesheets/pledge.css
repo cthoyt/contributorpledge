@@ -66,7 +66,7 @@
     --border-radius: 2px;
 }
 
-@media (max-width: 730px) {
+@media (max-width: 800px) {
     :root {
         --font-size-xs: 15px;
         --font-size-s: 17px;
@@ -150,7 +150,7 @@ nav {
     flex-wrap: wrap;
     font-size: var(--font-size-s);
     line-height: var(--line-height-s);
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         gap: 15px;
     }
 }
@@ -163,7 +163,7 @@ nav {
     flex-wrap: wrap;
     padding-block: 15px;
     border-bottom: 1px solid var(--color-warm-orange);
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         gap: 10px;
     }
     a {
@@ -224,7 +224,7 @@ p {
     align-items: end;
     padding-block: 40px;
     border-bottom: 1px solid var(--color-warm-orange);
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         grid-template-columns: 1fr;
         gap: 20px;
     }
@@ -234,7 +234,7 @@ p {
         font-size: var(--font-size-xxl);
         line-height: var(--line-height-xxl);
         letter-spacing: -2px;
-        @media (max-width: 730px) {
+        @media (max-width: 800px) {
             font-size: var(--font-size-xxl);
             line-height: var(--line-height-xxl);
         }
@@ -257,7 +257,7 @@ p {
     font-size: var(--font-size-m);
     line-height: var(--line-height-m);
     max-width: 26rem;
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         max-width: 34rem;
     }
     p {
@@ -269,7 +269,7 @@ p {
         font-variant-caps: small-caps;
         font-feature-settings: "smcp";
         text-transform: lowercase;
-        @media (max-width: 730px) {
+        @media (max-width: 800px) {
             font-size: var(--font-size-xs);
         }
         a {
@@ -304,7 +304,7 @@ input[type=submit] {
     grid-template-columns: 1.6fr 1fr;
     gap: 80px;
     padding-top: 30px;
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         grid-template-columns: 1fr;
         gap: 20px;
     }
@@ -330,7 +330,7 @@ input[type=submit] {
     border: 1px solid var(--color-warm-orange);
     font-size: var(--font-size-s);
     line-height: var(--line-height-s);
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         margin-top: 15px;
     }
     h2 {
@@ -419,7 +419,7 @@ footer {
     margin-top: 60px;
     padding-block: 30px;
     border-top: 1px solid var(--color-warm-orange);
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         flex-direction: column;
     }
 }
@@ -432,7 +432,7 @@ footer {
     font-size: var(--font-size-s);
     line-height: var(--line-height-s);
     text-align: right;
-    @media (max-width: 730px) {
+    @media (max-width: 800px) {
         text-align: left;
     }
 }
@@ -451,7 +451,7 @@ footer {
         align-items: flex-end;
         gap: 30px;
         padding-bottom: 10px;
-        @media (max-width: 730px) {
+        @media (max-width: 800px) {
             flex-direction: column;
             align-items: flex-start;
             gap: 10px;
