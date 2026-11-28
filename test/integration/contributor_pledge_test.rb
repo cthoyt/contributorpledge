@@ -31,6 +31,8 @@ class ContributorPledgeTest < ActionDispatch::IntegrationTest
     assert_select "#guidelines code", "CONTRIBUTING.md"
     assert_select "#guidelines p:last-child a", "maintainer burnout"
     assert_select "a[href$='/pledges/1.0.0.md']"
+    assert_select "meta[property='og:title'][content=?]", "The Contributor Pledge"
+    assert_select "meta[property='og:url'][content=?]", root_url
     get pledge_versions_path
     assert_select "a[href=?]", pledge_version_path(@version)
     get pledge_version_path(@version)

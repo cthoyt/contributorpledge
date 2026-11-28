@@ -3,7 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= [content_for(:title), "The Contributor Pledge"].compact.join(" | ") %></title>
+    <% title = [content_for(:title), "The Contributor Pledge"].compact.join(" | ") %>
+    <% description = "A public commitment to respect maintainers’ time and attention when contributing to open source." %>
+    <title><%= title %></title>
+    <%= tag.meta name: "description", content: description %>
+    <%= tag.meta property: "og:type", content: "website" %>
+    <%= tag.meta property: "og:site_name", content: "The Contributor Pledge" %>
+    <%= tag.meta property: "og:title", content: title %>
+    <%= tag.meta property: "og:description", content: description %>
+    <%= tag.meta property: "og:url", content: request.base_url + request.path %>
+    <%= tag.meta name: "twitter:card", content: "summary" %>
     <%= csrf_meta_tags %>
     <%= stylesheet_link_tag "pledge" %>
     <link rel="icon" type="image/png" href="/favicon.png">
