@@ -1,0 +1,4 @@
+<% content_for :title, "Confirm sign-in" %>
+<section class="page"><h1>Confirm sign-in</h1>
+<p>Continue to your Contributor Pledge account.</p>
+<%= button_to "Sign in with this link", redeem_magic_links_path, params: { token: @token } %></section>

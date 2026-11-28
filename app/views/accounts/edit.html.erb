@@ -1,0 +1,6 @@
+<% content_for :title, "Delete your account" %>
+<section class="page"><h1>Delete your account</h1>
+<p>This permanently deletes your sign-in methods, linked profiles and signature history. Your shared signature link will stop working.</p>
+<%= button_to "Permanently delete my account", account_path, method: :delete %>
+<%= link_to "Keep my account", account_path %>
+</section>

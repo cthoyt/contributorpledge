@@ -1,0 +1,3 @@
+The three partner logos identify the Software Stewardship Lab, ecosyste.ms and
+the Open Source Pledge. This repository grants no permission to reuse them.
+Contact the respective organisation for its logo usage terms.

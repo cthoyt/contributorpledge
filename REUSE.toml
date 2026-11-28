@@ -1,24 +1,44 @@
 version = 1
 
 [[annotations]]
+path = ["pledges/*.md", "public/stylesheets/pledge.css", "app/views/layouts/application.html.erb", "app/views/pledge_versions/show.html.erb"]
+SPDX-FileCopyrightText = "© Vlad Miricioiu <vlad@vlad.website>"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
 path = [
-    "Makefile",
-    "images/butterflies.svg",
-    "images/medea.svg",
+    "public/images/medea.svg",
 ]
 SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = [
-    "fonts/pp-*/*",
+    "public/fonts/pp-*/*",
 ]
 SPDX-FileCopyrightText = "© Pangram Pangram"
 SPDX-License-Identifier = "LicenseRef-Restricted"
 
 [[annotations]]
 path = [
-    "fonts/valkyrie*/*",
+    "public/fonts/valkyrie*/*",
 ]
 SPDX-FileCopyrightText = "© MB Type"
 SPDX-License-Identifier = "LicenseRef-Restricted"
+
+[[annotations]]
+path = [
+    ".dockerignore", ".github/**", ".gitignore", ".ruby-version",
+    "Dockerfile", "Gemfile", "Gemfile.lock", "Procfile", "README.md", "REUSE.toml", "Rakefile",
+    "app/controllers/**", "app/helpers/**", "app/mailers/**", "app/models/**",
+    "app/views/accounts/**", "app/views/api_documentation/**", "app/views/lookups/**", "app/views/magic_links/**",
+    "app/views/pledge_versions/index.html.erb", "app/views/sessions/**", "app/views/signatories/**",
+    "bin/**", "config.ru", "config/**", "db/**", "docker-compose.yml", "public/openapi.yml", "test/**",
+]
+SPDX-FileCopyrightText = "2026 Software Stewardship Lab"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["public/images/ecosystems.svg", "public/images/lab.svg", "public/images/pledge.svg"]
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Partner-Logos"

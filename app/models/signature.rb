@@ -1,0 +1,19 @@
+class Signature < ApplicationRecord
+  belongs_to :user
+  belongs_to :pledge_version
+  scope :active, -> { where(withdrawn_at: nil) }
+
+  def self.page(number)
+    ids = active.select(:id).order(id: :desc).offset((number - 1) * 50).limit(51)
+    where(id: ids).order(id: :desc)
+  end
+
+  def to_param
+    public_id
+  end
+
+  def public_data
+    { id: public_id, pledge_version: pledge_version.number, signed_at: signed_at,
+      identities: user.verified_identities.map(&:public_data) }
+  end
+end

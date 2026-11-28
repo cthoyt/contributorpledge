@@ -1,0 +1,39 @@
+<section class="hero">
+  <div class="hero-type">
+    <p class="edition"><%= link_to "Pledge version #{@version.number}", pledge_versions_path %></p>
+    <h1><i>The</i> Contributor<br>Pledge</h1>
+  </div>
+  <div class="hero-intro">
+    <p>A public commitment to respect maintainers’ time and attention when contributing to open source.</p>
+    <a class="button" href="#guidelines">Read and sign</a>
+  </div>
+</section>
+<div class="pledge-layout">
+  <article aria-label="Pledge text and signature">
+    <img class="ornament" src="/images/medea.svg" alt="">
+    <div id="guidelines"><%= render_pledge(@version.text) %></div>
+    <section id="sign" class="sign-panel">
+      <h2>Sign the pledge</h2>
+      <p>By signing, you commit to these guidelines. Each project sets its own contribution requirements and decides which changes to accept.</p>
+      <% if @version != @current_version %>
+        <%= link_to "Read the current pledge", root_path, class: "button" %>
+      <% elsif current_user&.active_signature&.pledge_version == @version %>
+        <%= link_to "View your signature", signatory_path(current_user.active_signature), class: "button" %>
+      <% elsif current_user %>
+        <%= button_to "I sign version #{@version.number}", signature_path, params: { pledge_version: @version.number } %>
+      <% else %>
+        <%= link_to "Sign in to sign the pledge", sign_in_path, class: "button" %>
+      <% end %>
+    </section>
+  </article>
+  <aside class="side-panel">
+    <h2>Check a signature</h2>
+    <p>Enter a contributor’s forge profile to check whether they have signed.</p>
+    <%= render "lookups/form" %>
+    <hr>
+    <p>Projects can link to the pledge in their contributing guide and encourage or require signing.</p>
+    <%= link_to "Browse signatories", signatories_path %>
+    <hr>
+    <%= link_to "Suggest a wording change on GitHub", "https://github.com/stewardshiplab/contributorpledge/blob/main/pledges/#{@version.number}.md" %>
+  </aside>
+</div>

@@ -1,0 +1,18 @@
+<% content_for :title, "Check a signature" %>
+<section class="page"><h1>Check a signature</h1>
+<p>Look up a public profile on <%= ForgeProfile.hosts.keys.to_sentence %>.</p>
+<%= render "form" %>
+<% if @error %>
+  <p role="alert"><%= @error %></p>
+<% elsif @profile %>
+  <section class="result" aria-label="Lookup result">
+    <% if @signature %>
+      <h2>Signed</h2>
+      <p><%= @profile.url %> signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:long) %>.</p>
+      <p>Profile last verified on <%= @identity.verified_at.utc.to_fs(:long) %> UTC.</p>
+      <%= link_to "View public signature", signatory_path(@signature) %>
+    <% else %>
+      <h2>No public signature found</h2><p>There is no active signature linked to <%= @profile.url %>.</p>
+    <% end %>
+  </section>
+<% end %></section>

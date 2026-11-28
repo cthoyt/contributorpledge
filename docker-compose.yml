@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        BUNDLE_WITHOUT: ""
+    command: sh -c "bin/rails db:prepare && exec bundle exec puma -C config/puma.rb"
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    environment:
+      RAILS_ENV: development
+      PORT: 3000
+      APP_HOST: localhost:${APP_PORT:-3000}
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: development
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      FORGE_HOSTS: ${FORGE_HOSTS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: development
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pg_data:

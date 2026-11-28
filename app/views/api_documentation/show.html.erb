@@ -1,0 +1,24 @@
+<% content_for :title, "API documentation" %>
+<section class="page">
+  <h1>Public API documentation</h1>
+  <p>Read pledge versions and look up public signatures. All endpoints return JSON and accept GET requests without authentication.</p>
+  <p><%= link_to "Download the OpenAPI specification", "/openapi.yml", download: "openapi.yml" %></p>
+  <p>Try <%= link_to "the current pledge", api_pledge_path %> or <%= link_to "the first page of signatories", api_signatories_path %>.</p>
+  <% @spec.fetch("paths").each do |path, operations| %>
+    <% operation = operations.fetch("get") %>
+    <section id="<%= operation.fetch("operationId") %>">
+      <h2><%= operation.fetch("summary") %></h2>
+      <p><code>GET <%= @spec.fetch("servers").first.fetch("url") + path %></code></p>
+      <% if operation["description"] %><p><%= operation["description"] %></p><% end %>
+      <% operation.fetch("parameters", []).each do |param| %>
+        <p><code><%= param.fetch("name") %></code> (<%= param.fetch("in") %>, <%= param["required"] ? "required" : "optional" %>). <%= param["description"] %></p>
+      <% end %>
+      <dl>
+        <% operation.fetch("responses").each do |status, details| %>
+          <% details = @spec.fetch("components").fetch("responses").fetch(details["$ref"].split("/").last) if details["$ref"] %>
+          <dt><code><%= status %></code></dt><dd><%= details.fetch("description") %></dd>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
+</section>

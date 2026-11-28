@@ -1,0 +1,13 @@
+<% content_for :title, "Sign in" %>
+<section class="page"><h1>Sign in</h1>
+<p>Use a GitHub account or request a one-time link. Your email stays private. You can sign under a username.</p>
+<% if params[:failed] %><p role="alert">GitHub sign-in failed. Please try again.</p><% end %>
+<% if ENV["GITHUB_CLIENT_ID"].present? && ENV["GITHUB_CLIENT_SECRET"].present? %>
+  <%= button_to "Continue with GitHub", "/auth/github" %>
+<% end %>
+<h2>Sign in by email</h2>
+<%= form_with url: magic_links_path do |f| %>
+  <%= f.label :email, "Email address" %>
+  <%= f.email_field :email, required: true, autocomplete: "email" %>
+  <%= f.submit "Send sign-in link" %>
+<% end %></section>

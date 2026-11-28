@@ -1,0 +1,6 @@
+<% content_for :title, "Pledge versions" %>
+<section class="page"><h1>Pledge versions</h1>
+<ul class="records"><% @versions.each do |version| %>
+  <li><%= link_to "Version #{version.number}", pledge_version_path(version) %></li>
+<% end %></ul>
+</section>

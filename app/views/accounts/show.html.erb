@@ -1,0 +1,37 @@
+<% content_for :title, "Your account" %>
+<section class="page"><h1>Your account</h1>
+<h2>Your signature</h2>
+<% if @signature %>
+  <p>You signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:long) %>.</p>
+  <p><%= link_to "View and share your signature", signatory_path(@signature) %></p>
+  <% if @signature.pledge_version != @version %><p><%= link_to "Read and sign version #{@version.number}", root_path %></p><% end %>
+  <%= button_to "Withdraw signature", signature_path, method: :delete, class: "secondary" %>
+<% else %>
+  <p><%= link_to "Read and sign the pledge", root_path %></p>
+<% end %>
+<h2>Your forge identities</h2>
+<p>GitHub sign-in verifies your github.com profile. For <%= ForgeProfile.hosts.except("github.com").keys.to_sentence %>, request a code below.</p>
+<% @identities.each do |identity| %>
+  <section class="identity"><h3><%= identity.profile_url %></h3>
+  <% if identity.verified_at %><p>Verified</p>
+  <% elsif identity.host == "github.com" %><p>Sign in with GitHub to verify your current username.</p>
+  <% elsif !ForgeProfile.hosts.key?(identity.host) %><p>Verification is unavailable for this host.</p>
+  <% elsif identity.external_id.present? %><p>This username has changed hands. Verify your current profile to update it.</p>
+  <% elsif identity.expires_at&.future? %>
+    <p>Put <code><%= identity.challenge %></code> in your public <%= ForgeProfile.parse(identity.profile_url).challenge_field %> before <%= identity.expires_at.utc.strftime("%H:%M UTC") %>.</p>
+    <%= button_to "Check this profile", verify_identity_path(identity) %>
+  <% else %><p>The code expired. Enter the profile below to request another.</p><% end %>
+  <%= button_to "Remove profile", identity_path(identity), method: :delete, class: "secondary" %>
+  </section>
+<% end %>
+<%= form_with url: identities_path do |f| %>
+  <%= f.label :profile_url, "Forge profile URL" %>
+  <%= f.url_field :profile_url, placeholder: "https://codeberg.org/username", required: true %>
+  <%= f.submit "Get verification code" %>
+<% end %>
+<% if ENV["GITHUB_CLIENT_ID"].present? && ENV["GITHUB_CLIENT_SECRET"].present? && @identities.none? { |identity| identity.host == "github.com" && identity.verified_at? } %>
+  <%= button_to "Link GitHub profile", "/auth/github", params: { link_profile: "1" } %>
+<% end %>
+<hr><p><%= link_to "Delete account", edit_account_path %></p>
+<%= button_to "Sign out", session_path, method: :delete, class: "secondary" %>
+</section>

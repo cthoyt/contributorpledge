@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= [content_for(:title), "The Contributor Pledge"].compact.join(" | ") %></title>
+    <%= csrf_meta_tags %>
+    <link rel="stylesheet" href="/stylesheets/pledge.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead wrap">
+      <%= link_to "The Contributor Pledge", root_path, class: "brand" %>
+      <nav aria-label="Main navigation">
+        <%= link_to "Check a signature", lookup_path %>
+        <%= link_to "Signatories", signatories_path %>
+        <%= link_to current_user ? "Your account" : "Sign in", current_user ? account_path : sign_in_path, class: "nav-account" %>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <% flash.each do |_, message| %><p class="flash" role="status"><%= message %></p><% end %>
+      <%= yield %>
+    </main>
+    <footer class="wrap">
+      <div class="footer-links">
+        <span>An initiative of</span>
+        <%= link_to "Pledge versions", pledge_versions_path %>
+        <%= link_to "API documentation", api_documentation_path %>
+      </div>
+      <div class="partners">
+        <img src="/images/lab.svg" alt="The Software Stewardship Lab">
+        <img src="/images/ecosystems.svg" alt="ecosyste.ms">
+        <img src="/images/pledge.svg" alt="The Open Source Pledge">
+      </div>
+    </footer>
+  </body>
+</html>

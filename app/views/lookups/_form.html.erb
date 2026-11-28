@@ -1,0 +1,5 @@
+<%= form_with url: lookup_path, method: :get do |f| %>
+  <%= f.label :profile_url, "Forge profile URL" %>
+  <%= f.url_field :profile_url, value: params[:profile_url], placeholder: "https://github.com/username", required: true %>
+  <%= f.submit "Check signature" %>
+<% end %>
