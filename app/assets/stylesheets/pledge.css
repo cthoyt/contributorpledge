@@ -1,41 +1,41 @@
 @font-face {
     font-family: 'PP Editorial Old';
-    src: url(/fonts/pp-editorial-old/PPEditorialOld-Regular.woff2) format("woff2");
+    src: url(pp-editorial-old/PPEditorialOld-Regular.woff2) format("woff2");
     font-display: swap;
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
     font-family: 'PP Editorial Old';
-    src: url(/fonts/pp-editorial-old/PPEditorialOld-Italic.woff2) format("woff2");
+    src: url(pp-editorial-old/PPEditorialOld-Italic.woff2) format("woff2");
     font-display: swap;
     font-weight: 400;
     font-style: italic;
 }
 @font-face {
     font-family: 'Valkyrie A';
-    src: url(/fonts/valkyrie/valkyrie_ot_a_regular.woff2) format("woff2");
+    src: url(valkyrie/valkyrie_ot_a_regular.woff2) format("woff2");
     font-display: swap;
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
     font-family: 'Valkyrie A';
-    src: url(/fonts/valkyrie/valkyrie_ot_a_italic.woff2) format("woff2");
+    src: url(valkyrie/valkyrie_ot_a_italic.woff2) format("woff2");
     font-display: swap;
     font-weight: 400;
     font-style: italic;
 }
 @font-face {
     font-family: 'Valkyrie A';
-    src: url(/fonts/valkyrie/valkyrie_ot_a_bold.woff2) format("woff2");
+    src: url(valkyrie/valkyrie_ot_a_bold.woff2) format("woff2");
     font-display: swap;
     font-weight: bold;
     font-style: normal;
 }
 @font-face {
     font-family: 'Valkyrie A';
-    src: url(/fonts/valkyrie/valkyrie_ot_a_bold_italic.woff2) format("woff2");
+    src: url(valkyrie/valkyrie_ot_a_bold_italic.woff2) format("woff2");
     font-display: swap;
     font-weight: bold;
     font-style: italic;

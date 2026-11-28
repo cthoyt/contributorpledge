@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= [content_for(:title), "The Contributor Pledge"].compact.join(" | ") %></title>
     <%= csrf_meta_tags %>
-    <link rel="stylesheet" href="/stylesheets/pledge.css">
+    <%= stylesheet_link_tag "pledge" %>
     <link rel="icon" type="image/png" href="/favicon.png">
   </head>
   <body>
@@ -35,21 +35,21 @@
             target="_blank"
             class="initiator--lab"
           >
-            <img src="/images/lab.svg" alt="The Software Stewardship Lab">
+            <%= image_tag "lab.svg", alt: "The Software Stewardship Lab" %>
           </a>
           <a
             href="https://ecosyste.ms"
             target="_blank"
             class="initiator--ecosystems"
           >
-            <img src="/images/ecosystems.svg" alt="ecosyste.ms">
+            <%= image_tag "ecosystems.svg", alt: "ecosyste.ms" %>
           </a>
           <a
             href="https://opensourcepledge.com"
             target="_blank"
             class="initiator--pledge"
           >
-            <img src="/images/pledge.svg" alt="The Open Source Pledge">
+            <%= image_tag "pledge.svg", alt: "The Open Source Pledge" %>
           </a>
         </div>
       </div>

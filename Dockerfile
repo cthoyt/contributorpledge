@@ -13,6 +13,7 @@ ARG BUNDLE_WITHOUT=development:test
 ENV RAILS_ENV=production BUNDLE_WITHOUT=$BUNDLE_WITHOUT BUNDLE_FROZEN=true PORT=5000
 COPY --from=builder /usr/local/bundle /usr/local/bundle
 COPY --chown=pledge:pledge . .
+RUN SECRET_KEY_BASE_DUMMY=1 APP_HOST=localhost MAIL_FROM=build@localhost SMTP_ADDRESS=localhost bundle exec rake assets:precompile
 RUN mkdir -p log tmp && chown pledge:pledge log tmp
 USER pledge
 EXPOSE 5000

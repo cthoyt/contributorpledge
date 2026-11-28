@@ -10,7 +10,7 @@
 </section>
 <div class="pledge-layout">
   <article aria-label="Pledge text and signature">
-    <img class="ornament" src="/images/medea.svg" alt="">
+    <%= image_tag "medea.svg", class: "ornament", alt: "" %>
     <div id="guidelines"><%= render_pledge(@version.text) %></div>
     <hr class="hr--double">
     <section id="sign">

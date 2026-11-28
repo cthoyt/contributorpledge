@@ -1,27 +1,27 @@
 version = 1
 
 [[annotations]]
-path = ["pledges/*.md", "public/stylesheets/pledge.css", "app/views/layouts/application.html.erb", "app/views/pledge_versions/show.html.erb"]
+path = ["pledges/*.md", "app/assets/stylesheets/pledge.css", "app/views/layouts/application.html.erb", "app/views/pledge_versions/show.html.erb"]
 SPDX-FileCopyrightText = "© Vlad Miricioiu <vlad@vlad.website>"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
 path = [
-    "public/images/medea.svg",
+    "app/assets/images/medea.svg",
 ]
 SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = [
-    "public/fonts/pp-*/*",
+    "app/assets/fonts/pp-*/*",
 ]
 SPDX-FileCopyrightText = "© Pangram Pangram"
 SPDX-License-Identifier = "LicenseRef-Restricted"
 
 [[annotations]]
 path = [
-    "public/fonts/valkyrie*/*",
+    "app/assets/fonts/valkyrie*/*",
 ]
 SPDX-FileCopyrightText = "© MB Type"
 SPDX-License-Identifier = "LicenseRef-Restricted"
@@ -30,7 +30,7 @@ SPDX-License-Identifier = "LicenseRef-Restricted"
 path = [
     ".dockerignore", ".github/**", ".gitignore", ".ruby-version",
     "Dockerfile", "Gemfile", "Gemfile.lock", "Procfile", "README.md", "REUSE.toml", "Rakefile",
-    "app/controllers/**", "app/helpers/**", "app/jobs/**", "app/mailers/**", "app/models/**",
+    "app/assets/config/**", "app/controllers/**", "app/helpers/**", "app/jobs/**", "app/mailers/**", "app/models/**",
     "app/views/github_app/**",
     "app/views/accounts/**", "app/views/api_documentation/**", "app/views/lookups/**", "app/views/magic_links/**",
     "app/views/pledge_versions/index.html.erb", "app/views/sessions/**", "app/views/signatories/**",
@@ -40,6 +40,6 @@ SPDX-FileCopyrightText = "2026 Software Stewardship Lab"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["public/images/ecosystems.svg", "public/images/lab.svg", "public/images/pledge.svg"]
+path = ["app/assets/images/ecosystems.svg", "app/assets/images/lab.svg", "app/assets/images/pledge.svg"]
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "LicenseRef-Partner-Logos"

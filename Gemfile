@@ -12,6 +12,7 @@ gem "pg"
 gem "puma"
 gem "redcarpet"
 gem "semantic_range"
+gem "sprockets-rails"
 gem "omniauth-github"
 gem "oauth2", ">= 2.0.22", "< 3", require: false
 gem "omniauth-rails_csrf_protection"

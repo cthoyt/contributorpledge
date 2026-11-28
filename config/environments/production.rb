@@ -8,6 +8,7 @@ Rails.application.configure do
   config.log_level = :info
   config.logger = ActiveSupport::TaggedLogging.logger(STDOUT)
   config.public_file_server.headers = { "Cache-Control" => "public, max-age=3600" }
+  config.assets.compile = false
   config.action_mailer.default_options = { from: ENV.fetch("MAIL_FROM") }
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
