@@ -10,7 +10,11 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead wrap">
-      <%= link_to "The Contributor Pledge", root_path, class: "brand" %>
+      <% if current_page?(root_path) %>
+        <div></div>
+      <% else %>
+        <%= link_to "The Contributor Pledge", root_path, class: "brand" %>
+      <% end %>
       <nav aria-label="Main navigation">
         <%= link_to "Check a signature", lookup_path %>
         <%= link_to "Signatories", signatories_path %>
