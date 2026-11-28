@@ -317,7 +317,7 @@ input[type=submit] {
 
 .side-panel {
     align-self: start;
-    padding: 25px;
+    padding: 20px;
     border: 1px solid var(--color-warm-orange);
     font-size: var(--font-size-s);
     line-height: var(--line-height-s);
@@ -325,7 +325,7 @@ input[type=submit] {
         margin-top: 15px;
     }
     h2 {
-        margin-top: 0;
+        margin-top: 5px;
     }
 }
 
