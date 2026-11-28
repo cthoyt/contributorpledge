@@ -80,7 +80,7 @@
         --line-height-m: 30px;
         --line-height-l: 30px;
         --line-height-xl: 40px;
-        --line-height-xxl: 70px;
+        --line-height-xxl: 65px;
     }
 }
 
@@ -216,32 +216,31 @@ p {
 .hero {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
-    gap: 4rem;
+    gap: 80px;
     align-items: end;
-    padding: clamp(2.2rem, 6vw, 5rem) 0 2.5rem;
+    padding-block: 40px;
     border-bottom: 1px solid var(--color-warm-orange);
     @media (max-width: 730px) {
         grid-template-columns: 1fr;
         gap: 20px;
     }
     h1 {
-        font-size: clamp(4rem, 7.9vw, 7.5rem);
-        letter-spacing: -.045em;
-        line-height: 1;
+        position: relative;
+        top: 5px;
+        font-size: var(--font-size-xxl);
+        line-height: var(--line-height-xxl);
+        letter-spacing: -2px;
         @media (max-width: 730px) {
-            font-size: clamp(3.7rem, 12vw, 5.5rem);
+            font-size: var(--font-size-xxl);
+            line-height: var(--line-height-xxl);
         }
         margin: 0;
         i {
-            font-size: .63em;
+            display: block;
+            margin-bottom: 15px;
+            font-size: var(--font-size-xl);
+            line-height: var(--line-height-xl);
         }
-    }
-}
-
-.edition {
-    margin-bottom: 1.5rem;
-    a {
-        color: var(--color-light-orange);
     }
 }
 
@@ -253,7 +252,20 @@ p {
         max-width: 34rem;
     }
     p {
-        margin-bottom: 1.5rem;
+        margin-bottom: 5px;
+    }
+    .edition {
+        display: block;
+        margin-bottom: 20px;
+        font-variant-caps: small-caps;
+        font-feature-settings: "smcp";
+        text-transform: lowercase;
+        @media (max-width: 730px) {
+            font-size: var(--font-size-xs);
+        }
+        a {
+            color: var(--color-light-orange);
+        }
     }
 }
 
@@ -280,7 +292,7 @@ input[type=submit] {
 .pledge-layout {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
-    gap: clamp(2.5rem, 8vw, 7rem);
+    gap: 80px;
     padding-top: 30px;
     @media (max-width: 730px) {
         grid-template-columns: 1fr;
