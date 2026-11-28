@@ -46,6 +46,7 @@
     --color-light-orange: #ffd3b2;
     --color-orange: #ff852e;
     --color-warm-orange: #78442e;
+    --color-pale-orange: #3e251c;
     --font-display: 'PP Editorial Old', Georgia, serif;
     --font-body: 'Valkyrie A', Georgia, serif;
 
@@ -413,7 +414,7 @@ nav {
 
 .flash {
     padding: 15px;
-    background: #3e251c;
+    background: var(--color-pale-orange);
     margin-top: 1.5rem;
 }
 
