@@ -169,6 +169,10 @@ p {
     }
 }
 
+form {
+    margin-block: 15px;
+}
+
 .button,
 button,
 input[type=submit] {
