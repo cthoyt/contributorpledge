@@ -315,6 +315,10 @@ input[type=submit] {
     margin-block: 20px;
 }
 
+#sign {
+    margin-top: 60px;
+}
+
 .side-panel {
     align-self: start;
     padding: 20px;
