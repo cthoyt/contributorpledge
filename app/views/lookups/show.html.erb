@@ -5,7 +5,7 @@
 <% if @error %>
   <p role="alert"><%= @error %></p>
 <% elsif @profile %>
-  <section class="result" aria-label="Lookup result">
+  <section class="spaced" aria-label="Lookup result">
     <% if @signature %>
       <h2>Signed</h2>
       <p><%= @profile.url %> signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:long) %>.</p>
