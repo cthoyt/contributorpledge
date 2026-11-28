@@ -194,6 +194,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
+    margin-bottom: 35px;
     font-size: var(--font-size-xl);
     line-height: var(--line-height-xl);
     text-wrap: balance;
@@ -282,7 +283,6 @@ p {
 button,
 input[type=submit] {
     display: inline-block;
-    margin-top: 5px;
     padding: 8px 15px;
     border: 1px solid var(--color-orange);
     border-radius: var(--border-radius);
