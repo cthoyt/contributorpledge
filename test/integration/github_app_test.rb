@@ -240,11 +240,32 @@ class GithubAppTest < ActionDispatch::IntegrationTest
     assert_equal @pull[:head][:sha], @created.sole.fetch("head_sha")
   end
 
-  test "invalid signatures, bot authors and unrelated events do not enqueue work" do
+  test "bot-authored pull requests pass without a pledge on creation and rerun" do
+    @pull[:user] = { id: 99, type: "Bot", login: "dependabot[bot]" }
+    perform_enqueued_jobs { 2.times { deliver_pull } }
+    created = @created.sole
+    assert_equal ["Contributor Pledge", SHA, "completed", "success"], created.values_at("name", "head_sha", "status", "conclusion")
+    assert_equal "Bot-authored pull request — pledge not required.", created.dig("output", "summary")
+    assert_empty @updated
+
+    perform_enqueued_jobs { rerun }
+    path, result = @updated.sole
+    assert_equal "/repositories/43/check-runs/101", path
+    assert_equal "success", result.fetch("conclusion")
+    assert_equal created.fetch("output"), result.fetch("output")
+  end
+
+  test "a bot updating a human-authored pull request does not exempt the author" do
+    perform_enqueued_jobs do
+      deliver("pull_request", "synchronize", { number: 7, pull_request: @pull, sender: { id: 99, type: "Bot" } })
+    end
+    assert_equal "failure", @created.sole.fetch("conclusion")
+  end
+
+  test "invalid signatures and unrelated events do not enqueue work" do
     assert_no_enqueued_jobs do
       deliver("pull_request", "opened", { number: 7, pull_request: @pull }, valid: false)
       assert_response :unauthorized
-      deliver_pull("opened", @pull.merge(user: { type: "Bot", id: 99 }))
       deliver("check_run", "completed")
       assert_response :accepted
       ENV.delete("GITHUB_APP_WEBHOOK_SECRET")

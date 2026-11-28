@@ -5,7 +5,6 @@ class GithubWebhook
     when "pull_request"
       return unless %w[opened reopened synchronize edited closed].include?(action)
       author = payload.fetch("pull_request").fetch("user")
-      return if author.fetch("type") == "Bot"
       pull = { "installation_id" => payload.fetch("installation").fetch("id"),
                "repository_id" => payload.fetch("repository").fetch("id"),
                "pull_number" => payload.fetch("number"), "author_id" => author.fetch("id") }
