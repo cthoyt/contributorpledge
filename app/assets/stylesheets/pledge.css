@@ -384,6 +384,11 @@ input::placeholder {
 .records {
     list-style: none;
     padding: 0;
+    small {
+        display: block;
+        font-size: var(--font-size-s);
+        line-height: var(--line-height-s);
+    }
 }
 .records li,
 .identity,
@@ -392,11 +397,6 @@ input::placeholder {
     padding: 15px 0;
 }
 
-.records small {
-    display: block;
-    font-size: var(--font-size-s);
-    line-height: var(--line-height-s);
-}
 
 .flash {
     padding: 15px;
