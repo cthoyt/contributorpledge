@@ -92,6 +92,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Signature'
+        '302':
+          description: The signer combined two accounts. The Location header has their active signature.
         '404':
           description: The signature does not exist or has been withdrawn.
   /lookup:

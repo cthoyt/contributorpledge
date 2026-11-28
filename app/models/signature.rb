@@ -9,6 +9,11 @@ class Signature < ApplicationRecord
     where(id: ids).order(id: :desc)
   end
 
+  def self.replacement_for(public_id)
+    merged = where(public_id: public_id).where.not(merged_into_public_id: nil)
+    active.find_by(public_id: merged.select(:merged_into_public_id))
+  end
+
   def to_param
     public_id
   end

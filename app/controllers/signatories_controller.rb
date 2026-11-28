@@ -11,7 +11,11 @@ class SignatoriesController < ApplicationController
   end
 
   def show
-    @signature = Signature.active.find_by!(public_id: params[:id])
+    @signature = Signature.active.find_by(public_id: params[:id])
+    unless @signature
+      kept = Signature.replacement_for(params[:id]) || raise(ActiveRecord::RecordNotFound)
+      return redirect_to(request.format.json? ? api_signatory_path(kept) : signatory_path(kept))
+    end
     respond_to do |format|
       format.html
       format.json { render json: @signature.public_data }

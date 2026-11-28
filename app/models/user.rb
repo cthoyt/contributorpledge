@@ -28,4 +28,19 @@ class User < ApplicationRecord
   def refresh_github_checks
     GithubCheck.refresh_for_authors(verified_identities.where(host: "github.com").pluck(:external_id))
   end
+
+  # An account has one active signature, so the earlier of two stays active.
+  def absorb!(other)
+    transaction do
+      kept, later = Signature.active.where(user_id: [id, other.id]).order(:signed_at, :id)
+      if later
+        later.update!(withdrawn_at: Time.current, merged_into_public_id: kept.public_id)
+        Signature.where(user_id: later.user_id, merged_into_public_id: later.public_id)
+                 .update_all(merged_into_public_id: kept.public_id)
+      end
+      [AuthenticationMethod, Identity, Signature].each { |records| records.where(user_id: other.id).update_all(user_id: id) }
+      other.delete
+      refresh_github_checks
+    end
+  end
 end

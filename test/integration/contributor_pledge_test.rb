@@ -22,6 +22,15 @@ class ContributorPledgeTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
+  def request_account_link(address)
+    get account_path
+    field = css_select("form[action='#{magic_links_path}'] input[name='link']").sole
+    post magic_links_path, params: { email: address, link: field["value"] }
+    assert_redirected_to account_path
+    url = URI(ActionMailer::Base.deliveries.last.body.decoded.lines.last.strip)
+    Rack::Utils.parse_query(url.query).fetch("token")
+  end
+
   test "pledge versions are readable through both public interfaces" do
     text = Rails.root.join("pledges/1.0.0.md").read
     payload = { "version" => "1.0.0", "text" => text }
@@ -206,12 +215,196 @@ class ContributorPledgeTest < ActionDispatch::IntegrationTest
     first_user = Identity.verified.sole.user
     delete session_path
     login
-    github_login(77, "contributor")
-    assert_redirected_to sign_in_path
     post identities_path, params: { profile_url: "https://github.com/contributor" }
     assert_empty Identity.where(verified_at: nil)
     assert_match(/GitHub sign-in/, flash[:alert])
     assert_equal first_user, Identity.verified.sole.user
+  end
+
+  test "GitHub sign-in from another account switches to the profile's own account" do
+    github_login(77, "contributor")
+    first_user = Identity.verified.sole.user
+    delete session_path
+    login
+    github_login(77, "contributor")
+    assert_redirected_to account_path
+    post signature_path, params: { pledge_version: @version.number }
+    assert_equal first_user, Signature.sole.user
+    assert_equal first_user, Identity.verified.sole.user
+    assert_equal [1, 1], User.order(:id).map { |user| user.authentication_methods.count }
+  end
+
+  test "linking a GitHub profile that has its own account combines the two accounts" do
+    github_login(77, "contributor")
+    post signature_path, params: { pledge_version: @version.number }
+    signature = Signature.active.sole
+    delete session_path
+    login
+    get account_path
+    field = css_select("form[action='/auth/github'] input[name='link_profile']").sole
+    github_login(77, "contributor", params: { link_profile: field["value"] })
+    assert_redirected_to account_path
+    user = User.sole
+    assert_equal %w[email github], user.authentication_methods.pluck(:provider).sort
+    assert_equal signature, user.active_signature
+    get signatory_path(signature)
+    assert_response :success
+    get api_signatory_path(signature)
+    assert_response :success
+    assert_equal signature.public_id, response.parsed_body.fetch("id")
+    get api_lookup_path, params: { profile_url: "https://github.com/contributor" }
+    assert_equal signature.public_id, response.parsed_body.dig("signature", "id")
+    delete session_path
+    login
+    assert_redirected_to account_path
+    assert_equal user, User.sole
+  end
+
+  test "a signed-in contributor adds an email sign-in to the same account" do
+    github_login(77, "contributor")
+    token = request_account_link("contributor@example.test")
+    post redeem_magic_links_path, params: { token: token }
+    assert_redirected_to account_path
+    user = User.sole
+    assert_equal %w[email github], user.authentication_methods.pluck(:provider).sort
+    delete session_path
+    login
+    assert_redirected_to account_path
+    assert_equal user, User.sole
+  end
+
+  test "adding an email address that has its own account combines the two accounts" do
+    login
+    post identities_path, params: { profile_url: "https://codeberg.org/reader" }
+    delete session_path
+    github_login(77, "contributor")
+    token = request_account_link("contributor@example.test")
+    post redeem_magic_links_path, params: { token: token }
+    assert_redirected_to account_path
+    assert_equal %w[codeberg.org github.com], User.sole.identities.pluck(:host).sort
+  end
+
+  test "combining two signed accounts keeps the earlier signature" do
+    github_login(77, "contributor")
+    post signature_path, params: { pledge_version: @version.number }
+    earlier = Signature.active.sole
+    delete session_path
+    travel 1.day do
+      login
+      post signature_path, params: { pledge_version: @version.number }
+      later = Signature.active.where.not(id: earlier.id).sole
+      github_login(77, "contributor", params: { link_profile: "1" })
+      assert_redirected_to account_path
+      user = User.sole
+      assert_equal earlier, user.active_signature
+      assert later.reload.withdrawn_at
+      assert_equal user, later.user
+      get api_lookup_path, params: { profile_url: "https://github.com/contributor" }
+      assert_equal earlier.public_id, response.parsed_body.dig("signature", "id")
+      get signatory_path(later)
+      assert_redirected_to signatory_path(earlier)
+      follow_redirect!
+      assert_response :success
+      PledgeVersion.create!(number: "1.1.0", text: "Edition 1.1.0")
+      post signature_path, params: { pledge_version: "1.1.0" }
+      get api_signatory_path(later)
+      assert_redirected_to api_signatory_path(earlier)
+      follow_redirect!
+      assert_equal "1.1.0", response.parsed_body.fetch("pledge_version")
+      delete signature_path
+      post signature_path, params: { pledge_version: "1.1.0" }
+      [earlier, later].each do |old|
+        get api_signatory_path(old)
+        assert_response :not_found
+      end
+    end
+  end
+
+  test "a merge preserves a voluntary withdrawal even when the surviving signature predates it" do
+    github_login(77, "contributor")
+    post signature_path, params: { pledge_version: @version.number }
+    kept = Signature.active.sole
+    delete session_path
+    travel 1.day do
+      login
+      post signature_path, params: { pledge_version: @version.number }
+      withdrawn = Signature.active.where.not(id: kept.id).sole
+      delete signature_path
+      github_login(77, "contributor", params: { link_profile: "1" })
+      assert_equal kept, User.sole.active_signature
+      [signatory_path(withdrawn), api_signatory_path(withdrawn)].each do |path|
+        get path
+        assert_response :not_found
+      end
+    end
+  end
+
+  test "successive merges redirect both old URLs directly to the surviving signature" do
+    signatures = %w[first second third].map do |name|
+      token = request_link("#{name}@example.test")
+      post redeem_magic_links_path, params: { token: token }
+      post signature_path, params: { pledge_version: @version.number }
+      signature = Signature.active.find_by!(user: AuthenticationMethod.find_by!(identifier: "#{name}@example.test").user)
+      delete session_path unless name == "third"
+      signature
+    end
+    %w[second first].each do |name|
+      token = request_account_link("#{name}@example.test")
+      post redeem_magic_links_path, params: { token: token }
+      assert_redirected_to account_path
+    end
+    first, *others = signatures
+    assert_equal first, User.sole.active_signature
+    others.each do |old|
+      get signatory_path(old)
+      assert_redirected_to signatory_path(first)
+      get api_signatory_path(old)
+      assert_redirected_to api_signatory_path(first)
+    end
+  end
+
+  test "requesting a pending sign-in link from the account page does not authorize a merge" do
+    login
+    owner = User.sole
+    delete session_path
+    github_login(77, "contributor")
+    other = open_session
+    other.post magic_links_path, params: { email: "contributor@example.test" }
+    url = URI(ActionMailer::Base.deliveries.last.body.decoded.lines.last.strip)
+    assert_no_emails do
+      post magic_links_path, params: { email: "contributor@example.test", link: "1" }
+    end
+    post redeem_magic_links_path, params: { token: Rack::Utils.parse_query(url.query).fetch("token") }
+    assert_redirected_to account_path
+    assert_equal 2, User.count
+    assert_equal owner, AuthenticationMethod.find_by!(identifier: "contributor@example.test").user
+    assert_not_equal owner, Identity.verified.sole.user
+  end
+
+  test "a link requested in another session does not attach to the signed-in account" do
+    github_login(77, "contributor")
+    request_account_link("contributor@example.test")
+    account = User.sole
+    other = open_session
+    other.post magic_links_path, params: { email: "other@example.test" }
+    url = URI(ActionMailer::Base.deliveries.last.body.decoded.lines.last.strip)
+    post redeem_magic_links_path, params: { token: Rack::Utils.parse_query(url.query).fetch("token") }
+    assert_not_equal account, AuthenticationMethod.find_by!(identifier: "other@example.test").user
+    assert_equal %w[github], account.authentication_methods.pluck(:provider)
+  end
+
+  test "an expired account link does not attach a later sign-in link for the same address" do
+    github_login(77, "contributor")
+    request_account_link("contributor@example.test")
+    account = User.sole
+    travel 16.minutes do
+      other = open_session
+      other.post magic_links_path, params: { email: "contributor@example.test" }
+      url = URI(ActionMailer::Base.deliveries.last.body.decoded.lines.last.strip)
+      post redeem_magic_links_path, params: { token: Rack::Utils.parse_query(url.query).fetch("token") }
+      assert_not_equal account, AuthenticationMethod.find_by!(identifier: "contributor@example.test").user
+      assert_equal %w[github], account.authentication_methods.pluck(:provider)
+    end
   end
 
   test "only authenticated contributors can sign and consent is bound to the displayed version" do
