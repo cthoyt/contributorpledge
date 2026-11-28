@@ -14,6 +14,8 @@ To suggest a change, edit [the pledge text](pledges/1.0.0.md) on GitHub and open
 
 Run `docker compose up -d --build`, then open `http://localhost:3000`. Rebuild after editing the source. Run tests with `docker compose exec app bin/rails test` and load new pledge versions with `docker compose exec app bin/rails db:seed`.
 
+Seeding also updates the stored text of an unsigned version when its file in `pledges/` changes. If the version has signatures seeding stops with an error, and `bin/rails db:seed FORCE=1` overwrites the signed text.
+
 Read your email sign-in link with `docker compose exec app cat tmp/mail/YOUR_EMAIL_ADDRESS`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in a private `.env` file. Register `http://localhost:3000/auth/github/callback` as the callback and run `docker compose up -d app`.
 
 For native setup, install PostgreSQL and the Ruby in `.ruby-version`, then run `bundle install`, `bin/rails db:prepare` and `bin/rails server`.
