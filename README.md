@@ -1,39 +1,37 @@
-# The Contributor Pledge
+# [The Contributor Pledge](https://contributorpledge.com)
 
-Contributors sign a shared pledge to respect open source maintainers’ time and attention. Anyone can look up a signature by forge profile and see which version the contributor signed and when.
+The Contributor Pledge is a public commitment to respect maintainers' time and attention when contributing to open source. This is the site where contributors sign it and maintainers check who has signed. It is an initiative of the Software Stewardship Lab, ecosyste.ms and the Open Source Pledge.
 
-Email addresses stay private. Withdrawing a signature removes it from public lookup. Your sign-in methods, linked profiles and signing history stay in your account until you delete it.
+Most open source projects are maintained by unpaid volunteers, and every pull request adds to their workload. The pledge is seven short guidelines for contributing with that in mind, such as reading a project's contribution rules and following its LLM policy. The full text is in [`pledges/1.0.0.md`](pledges/1.0.0.md).
+
+Sign in with GitHub or an email link, read the pledge and sign it. GitHub sign-in verifies your GitHub profile, and you can add GitLab, Codeberg and Gitea.com profiles by putting a one-time code in your public profile. You get a signature page to share, and maintainers can look up any profile URL on the site or through the [JSON API](public/openapi.yml) to see which version you signed and when. Maintainers choose whether their project encourages or requires signing. Your email address is used only for signing in, and you can withdraw your signature or delete your account at any time.
 
 ## Contributing to the pledge
 
-Edit [the pledge text](pledges/1.0.0.md) on GitHub and open a pull request. Before merging, a maintainer puts the revision in a new SemVer-named file under `pledges/` and keeps the published edition intact.
+To suggest a change, edit [the pledge text](pledges/1.0.0.md) on GitHub and open a pull request. Maintainers publish revisions under a new SemVer filename in `pledges/` so existing signatures refer to the original text.
 
 ## Local setup
 
-Start Rails and PostgreSQL, then open `http://localhost:3000`.
+Run `docker compose up -d --build`, then open `http://localhost:3000`. Rebuild after editing the source. Run tests with `docker compose exec app bin/rails test` and load new pledge versions with `docker compose exec app bin/rails db:seed`.
 
-```sh
-docker compose up -d --build
-```
-
-Run tests with `docker compose exec app bin/rails test`. Rebuild after source changes. To load a new pledge version, run `docker compose exec app bin/rails db:seed`.
-
-For email sign-in, read your link with `docker compose exec app cat tmp/mail/YOUR_EMAIL_ADDRESS`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in a private `.env`, register `http://localhost:3000/auth/github/callback`, and restart the app with `docker compose up -d app`.
+Read your email sign-in link with `docker compose exec app cat tmp/mail/YOUR_EMAIL_ADDRESS`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in a private `.env` file. Register `http://localhost:3000/auth/github/callback` as the callback and run `docker compose up -d app`.
 
 For native setup, install PostgreSQL and the Ruby in `.ruby-version`, then run `bundle install`, `bin/rails db:prepare` and `bin/rails server -p 3000`.
 
 ## Signature lookup
 
-The API reference is at `/api`. The JSON lookup accepts a forge profile URL at `/api/v1/lookup?profile_url=…`. See the [OpenAPI specification](public/openapi.yml).
+Look up a profile with `https://contributorpledge.com/api/v1/lookup?profile_url=…`. For response fields, see the [API documentation](https://contributorpledge.com/api) or the [OpenAPI specification](public/openapi.yml).
 
-Lookups use the last verified username, which a forge may reassign. If signing is required, compare the contributor’s numeric ID from the forge event with the matching identity’s `external_id` on the same host. The API returns the ID as a string.
-
-GitHub.com uses OAuth. GitLab, Codeberg and Gitea.com use profile challenges. Add trusted instances with `FORGE_HOSTS`, for example `git.example.org=forgejo,lab.example.org=gitlab`.
+A forge can reassign a username after verification. If your project requires a signature, compare the contributor's numeric account ID from the forge event with the matching identity's `external_id` on the same host. The API returns the ID as a string.
 
 ## Dokku
 
-Link PostgreSQL and enable HTTPS. Set `APP_HOST`, `SECRET_KEY_BASE` (from `bin/rails secret`), `MAIL_FROM` and `SMTP_ADDRESS`. SMTP uses STARTTLS on port 587 by default. Set `SMTP_PORT`, `SMTP_USERNAME` and `SMTP_PASSWORD` as needed. Push to the Dokku remote to build, migrate and seed the app.
+Link PostgreSQL, enable HTTPS and set `APP_HOST` to the public hostname. Use `bin/rails secret` to generate `SECRET_KEY_BASE`.
+
+Set `MAIL_FROM` and `SMTP_ADDRESS` for email delivery over STARTTLS. Port 587 is the default. Configure `SMTP_PORT`, `SMTP_USERNAME` and `SMTP_PASSWORD` as needed.
+
+For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` and register `https://APP_HOST/auth/github/callback` as the callback. To accept profiles from other forge instances, set `FORGE_HOSTS`, for example `git.example.org=forgejo,lab.example.org=gitlab`. The software can be `github`, `gitlab`, `forgejo` or `gitea`. Push to the Dokku remote to build the app, run migrations and load the pledge.
 
 ## License
 
-The Rails app uses the [MIT license](LICENSE). The pledge and original design use Apache-2.0. See [REUSE.toml](REUSE.toml) for asset licenses.
+The [MIT license](LICENSE) covers the Rails app. The pledge and original design use Apache-2.0. Asset licenses are listed in [REUSE.toml](REUSE.toml).
