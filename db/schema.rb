@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -71,9 +71,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_000003) do
     t.datetime "signed_at", null: false
     t.datetime "withdrawn_at"
     t.uuid "public_id", default: -> { "gen_random_uuid()" }, null: false
+    t.uuid "merged_into_public_id"
     t.index ["id"], name: "active_signatures_by_id", where: "(withdrawn_at IS NULL)"
     t.index ["pledge_version_id"], name: "index_signatures_on_pledge_version_id"
     t.index ["public_id"], name: "index_signatures_on_public_id", unique: true, where: "(withdrawn_at IS NULL)"
+    t.index ["public_id"], name: "merged_signatures_by_public_id", unique: true, where: "(merged_into_public_id IS NOT NULL)"
     t.index ["user_id"], name: "index_signatures_on_user_id"
     t.index ["user_id"], name: "one_active_signature_per_user", unique: true, where: "(withdrawn_at IS NULL)"
   end

@@ -32,6 +32,14 @@
 <% if ENV["GITHUB_CLIENT_ID"].present? && ENV["GITHUB_CLIENT_SECRET"].present? && @identities.none? { |identity| identity.host == "github.com" && identity.verified_at? } %>
   <%= button_to "Link GitHub profile", "/auth/github", params: { link_profile: "1" } %>
 <% end %>
+<h2>Email sign-in</h2>
+<p>Add an email address to sign in to this account with a one-time link. Open the link in this browser.</p>
+<%= form_with url: magic_links_path do |f| %>
+  <%= f.hidden_field :link, value: "1" %>
+  <%= f.label :email, "Email address" %>
+  <%= f.email_field :email, required: true, autocomplete: "email" %>
+  <%= f.submit "Send link" %>
+<% end %>
 <hr><p><%= link_to "Delete account", edit_account_path %></p>
 <%= button_to "Sign out", session_path, method: :delete, class: "secondary" %>
 </section>
