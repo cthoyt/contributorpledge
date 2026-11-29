@@ -21,9 +21,7 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead wrap">
-      <% if current_page?(root_path) %>
-        <div></div>
-      <% else %>
+      <% unless current_page?(root_path) %>
         <%= link_to "The Contributor Pledge", root_path, class: "brand" %>
       <% end %>
       <nav aria-label="Main navigation">
