@@ -15,7 +15,7 @@
     <hr class="hr--double">
     <section id="sign">
       <h2>Sign the pledge</h2>
-      <p>By signing, you commit to these guidelines. Each project sets its own contribution requirements and decides which changes to accept.</p>
+      <p>By signing, you commit to these guidelines. Your signature will be recorded so that maintainers can take it into account.</p>
       <% if @version != @current_version %>
         <%= link_to "Read the current pledge", root_path, class: "button" %>
       <% elsif current_user&.active_signature&.pledge_version == @version %>
