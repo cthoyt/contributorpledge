@@ -32,6 +32,13 @@
      inkscape:window-y="0"
      inkscape:window-maximized="0"
      inkscape:current-layer="layer1" />
+  <style>
+     @media (color-gamut: p3) {
+        path {
+           fill: oklch(0.7201 0.2176 49.76);
+        }
+      }
+  </style>
   <defs
      id="defs1">
     <clipPath
