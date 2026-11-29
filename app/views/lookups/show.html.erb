@@ -8,8 +8,8 @@
   <section class="spaced" aria-label="Lookup result">
     <% if @signature %>
       <h2>Signed</h2>
-      <p><%= @profile.url %> signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:long) %>.</p>
-      <p>Profile last verified on <%= @identity.verified_at.utc.to_fs(:long) %> UTC.</p>
+      <p><%= @profile.url %> signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:longintl) %>.</p>
+      <p>Profile last verified on <%= @identity.verified_at.utc.to_fs(:longintl) %> UTC.</p>
       <%= link_to "View public signature", signatory_path(@signature) %>
     <% else %>
       <h2>No public signature found</h2><p>There is no active signature linked to <%= @profile.url %>.</p>

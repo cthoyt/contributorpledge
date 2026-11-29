@@ -1,7 +1,7 @@
 <% content_for :title, "Public signature" %>
 <section class="page">
   <h1>Public signature</h1>
-  <p>Signed <%= link_to "version #{@signature.pledge_version.number}", pledge_version_path(@signature.pledge_version) %> of the Contributor Pledge on <%= @signature.signed_at.utc.to_fs(:long) %> UTC.</p>
+  <p>Signed <%= link_to "version #{@signature.pledge_version.number}", pledge_version_path(@signature.pledge_version) %> of the Contributor Pledge on <%= @signature.signed_at.utc.to_fs(:longintl) %> UTC.</p>
   <section class="spaced">
     <h2>Verified profiles</h2>
     <% if @signature.user.verified_identities.any? %>

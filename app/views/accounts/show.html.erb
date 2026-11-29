@@ -2,7 +2,7 @@
 <section class="page"><h1>Your account</h1>
 <h2>Your signature</h2>
 <% if @signature %>
-  <p>You signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:long) %>.</p>
+  <p>You signed version <%= @signature.pledge_version.number %> on <%= @signature.signed_at.to_date.to_fs(:longintl) %>.</p>
   <p><%= link_to "View and share your signature", signatory_path(@signature) %></p>
   <% if @signature.pledge_version != @version %><p><%= link_to "Read and sign version #{@version.number}", root_path %></p><% end %>
   <%= button_to "Withdraw signature", signature_path, method: :delete, class: "secondary" %>
