@@ -1,11 +1,13 @@
 <% content_for :title, "Signatories" %>
-<section class="page"><h1>Signatories</h1>
-<% if @signatures.empty? %><p>No public signatures on this page.</p><% end %>
-<ul class="records"><% @signatures.each do |signature| %>
-  <li><%= link_to signature.user.verified_identities.map { |i| "#{i.host}/#{i.username}" }.presence&.join(", ") || "Signature #{signature.public_id.first(8)}", signatory_path(signature) %>
-    <small>Version <%= signature.pledge_version.number %> · <%= signature.signed_at.to_date.to_fs(:longintl) %></small></li>
-<% end %></ul>
-<div class="page-links">
-  <%= link_to "Previous page", signatories_path(page: @page - 1) if @page > 1 %>
-  <%= link_to "Next page", signatories_path(page: @next_page) if @next_page %>
-</div></section>
+<section class="page">
+  <h1><%= @signatures.length %> <%= "Signatory".pluralize(@signatures.length) %></h1>
+  <% if @signatures.empty? %><p>No public signatures on this page.</p><% end %>
+  <ul class="records"><% @signatures.each do |signature| %>
+    <li><%= link_to signature.user.verified_identities.map { |i| "#{i.host}/#{i.username}" }.presence&.join(", ") || "Signature #{signature.public_id.first(8)}", signatory_path(signature) %>
+      <small>Version <%= signature.pledge_version.number %> · <%= signature.signed_at.to_date.to_fs(:longintl) %></small></li>
+  <% end %></ul>
+  <div class="page-links">
+    <%= link_to "Previous page", signatories_path(page: @page - 1) if @page > 1 %>
+    <%= link_to "Next page", signatories_path(page: @next_page) if @next_page %>
+  </div>
+</section>
