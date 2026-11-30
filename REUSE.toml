@@ -40,6 +40,9 @@ SPDX-FileCopyrightText = "2026 Software Stewardship Lab"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["app/assets/images/ecosystems.svg", "app/assets/images/lab.svg", "app/assets/images/pledge.svg"]
+path = [
+    "app/assets/images/ecosystems.svg", "app/assets/images/lab.svg", "app/assets/images/pledge.svg",
+    "app/assets/images/github.svg", "app/assets/images/orcid.svg",
+]
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "LicenseRef-Partner-Logos"

@@ -1,5 +1,7 @@
 class AuthenticationMethod < ApplicationRecord
   class IdentityConflict < StandardError; end
+  OAUTH_PROVIDERS = { "github" => "GitHub", "orcid" => "ORCID" }.freeze
+  ORCID_ID = /\A\d{4}-\d{4}-\d{4}-\d{3}[\dX]\z/
 
   belongs_to :user, optional: true
 
@@ -42,13 +44,24 @@ class AuthenticationMethod < ApplicationRecord
     end
   end
 
-  def self.github!(auth, current_user, link_profile: false)
+  def self.oauth_providers
+    OAUTH_PROVIDERS.select do |provider, _|
+      ENV["#{provider.upcase}_CLIENT_ID"].present? && ENV["#{provider.upcase}_CLIENT_SECRET"].present?
+    end
+  end
+
+  def self.oauth!(auth, current_user, link_profile: false)
     uid = auth.uid.to_s
-    profile = ForgeProfile.parse("https://github.com/#{auth.info.nickname}")
-    raise IdentityConflict unless uid.match?(/\A[0-9]+\z/)
+    host, username, uid_format =
+      case auth.provider.to_s
+      when "github" then ["github.com", auth.info.nickname, /\A[0-9]+\z/]
+      when "orcid" then [ForgeProfile.orcid_host, uid, ORCID_ID]
+      end
+    raise IdentityConflict unless uid_format && uid.match?(uid_format)
+    profile = ForgeProfile.parse("https://#{host}/#{username}")
 
     transaction do
-      attributes = { provider: "github", identifier: uid }
+      attributes = { provider: auth.provider.to_s, identifier: uid }
       method = link_method(link_profile && current_user, where(attributes)) do
         create_or_find_by!(attributes) { |row| row.user = current_user || User.new }
       end

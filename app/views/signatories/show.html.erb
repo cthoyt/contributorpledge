@@ -8,7 +8,7 @@
       <ul class="records"><% @signature.user.verified_identities.each do |identity| %>
         <li><%= link_to identity.profile_url, identity.profile_url, rel: "me" %></li>
       <% end %></ul>
-    <% else %><p>This contributor signed without a public forge profile.</p><% end %>
+    <% else %><p>This contributor signed without a verified profile.</p><% end %>
   </section>
   <section class="spaced">
     <h2>Share this signature</h2>

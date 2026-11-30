@@ -260,6 +260,55 @@ class ContributorPledgeTest < ActionDispatch::IntegrationTest
     assert_equal user, User.sole
   end
 
+  test "ORCID sign-in verifies the iD and publishes it with the signature" do
+    get sign_in_path
+    assert_select "form[action='/auth/orcid'] button img.inline-icon"
+    assert_select "form[action='/auth/orcid'] button", text: "Continue with ORCID"
+    orcid_login("0000-0002-1825-0097")
+    assert_redirected_to root_path(anchor: "sign")
+    identity = Identity.verified.sole
+    assert_equal %w[orcid.org 0000-0002-1825-0097 0000-0002-1825-0097], [identity.host, identity.external_id, identity.username]
+    post signature_path, params: { pledge_version: @version.number }
+    signature = Signature.active.sole
+    get api_lookup_path, params: { profile_url: "https://orcid.org/0000-0002-1825-0097" }
+    assert_equal signature.public_id, response.parsed_body.dig("signature", "id")
+    assert_equal "https://orcid.org/0000-0002-1825-0097", response.parsed_body.dig("signature", "identities", 0, "profile_url")
+    get signatory_path(signature)
+    assert_select "ul.records li a[href='https://orcid.org/0000-0002-1825-0097']"
+    delete session_path
+    orcid_login("0000-0002-1825-0097")
+    assert_redirected_to account_path
+    assert_equal 1, User.count
+  end
+
+  test "linking an ORCID iD adds it to an account that signed in with GitHub" do
+    github_login(77, "contributor")
+    post signature_path, params: { pledge_version: @version.number }
+    get account_path
+    field = css_select("form[action='/auth/orcid'] input[name='link_profile']").sole
+    orcid_login("0000-0002-1694-233X", params: { link_profile: field["value"] })
+    assert_redirected_to account_path
+    user = User.sole
+    assert_equal %w[github orcid], user.authentication_methods.pluck(:provider).sort
+    assert_equal %w[github.com orcid.org], user.verified_identities.map(&:host)
+    get account_path
+    assert_select "form[action='/auth/orcid']", count: 0
+    get api_lookup_path, params: { profile_url: "https://orcid.org/0000-0002-1694-233x" }
+    assert_equal true, response.parsed_body.fetch("signed")
+  end
+
+  test "an ORCID iD is verified by sign-in and a malformed iD is refused" do
+    login
+    post identities_path, params: { profile_url: "https://orcid.org/0000-0002-1825-0097" }
+    assert_match(/ORCID sign-in/, flash[:alert])
+    assert_empty Identity.all
+    delete session_path
+    orcid_login("not-an-orcid-id")
+    assert_redirected_to sign_in_path
+    assert_match(/ORCID profile/, flash[:alert])
+    assert_empty AuthenticationMethod.where(provider: "orcid")
+  end
+
   test "a signed-in contributor adds an email sign-in to the same account" do
     github_login(77, "contributor")
     token = request_account_link("contributor@example.test")
