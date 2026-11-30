@@ -1,0 +1,3 @@
+The PP Editorial Old fonts are copyright Pangram Pangram and the Valkyrie fonts
+are copyright MB Type. This repository grants no permission to copy, modify or
+redistribute them. Contact the respective foundry for a licence.

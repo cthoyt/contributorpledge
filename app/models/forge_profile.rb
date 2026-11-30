@@ -36,7 +36,20 @@ class ForgeProfile
       end
       [host, software]
     end
-    DEFAULT_HOSTS.merge(extra)
+    DEFAULT_HOSTS.merge(extra, orcid_host => "orcid")
+  end
+
+  def self.orcid_host
+    ENV.fetch("ORCID_HOST", "orcid.org")
+  end
+
+  # Hosts verified by OAuth sign-in, with the provider that verifies each.
+  def self.sign_in_hosts
+    { "github.com" => "github", orcid_host => "orcid" }
+  end
+
+  def self.challenge_hosts
+    hosts.keys - sign_in_hosts.keys
   end
 
   def self.parse(value)
@@ -68,7 +81,8 @@ class ForgeProfile
   end
 
   def require_challenge!
-    raise InvalidURL, "Use GitHub sign-in to verify a github.com account." if host == "github.com"
+    provider = AuthenticationMethod::OAUTH_PROVIDERS[self.class.sign_in_hosts[host]]
+    raise InvalidURL, "Use #{provider} sign-in to verify a #{host} account." if provider
   end
 
   def fetch

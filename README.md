@@ -4,7 +4,7 @@ The Contributor Pledge is a public commitment to respect maintainers' time and a
 
 Most Open Source projects are maintained by unpaid volunteers, and every pull request adds to their workload. The pledge is a set of short guidelines for contributing with that in mind, such as reading a project's contribution rules and following its LLM policy. The full text is in [`pledges/1.0.0.md`](pledges/1.0.0.md).
 
-Sign in with GitHub or an email link, read the pledge and sign it. GitHub sign-in verifies your GitHub profile, and you can add GitLab, Codeberg and Gitea.com profiles by putting a one-time code in your public profile. You get a signature page to share, and maintainers can look up any profile URL on the site or through the [JSON API](public/openapi.yml) to see which version you signed and when. Maintainers choose whether their project encourages or requires signing. Your email address is used only for signing in, and you can withdraw your signature or delete your account at any time.
+Sign in with GitHub, ORCID or an email link, read the pledge and sign it. Signing in with GitHub or ORCID verifies that account, and you can add GitLab, Codeberg and Gitea.com profiles by putting a one-time code in your public profile. You get a signature page to share, and maintainers can look up any profile URL on the site or through the [JSON API](public/openapi.yml) to see which version you signed and when. Maintainers choose whether their project encourages or requires signing. Your email address is used only for signing in, and you can withdraw your signature or delete your account at any time.
 
 ## Contributing to the pledge
 
@@ -16,7 +16,7 @@ Run `docker compose up -d --build`, then open `http://localhost:3000`. Rebuild a
 
 Seeding also updates the stored text of an unsigned version when its file in `pledges/` changes. If the version has signatures seeding stops with an error, and `bin/rails db:seed FORCE=1` overwrites the signed text.
 
-Read your email sign-in link with `docker compose exec app cat tmp/mail/YOUR_EMAIL_ADDRESS`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in a private `.env` file. Register `http://localhost:3000/auth/github/callback` as the callback and run `docker compose up -d app`.
+Read your email sign-in link with `docker compose exec app cat tmp/mail/YOUR_EMAIL_ADDRESS`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in a private `.env` file. Register `http://localhost:3000/auth/github/callback` as the callback and run `docker compose up -d app`. For ORCID sign-in, register a public API client under Developer Tools at `https://sandbox.orcid.org` with the redirect URI `http://localhost:3000/auth/orcid/callback`, then set `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET` and `ORCID_HOST=sandbox.orcid.org`.
 
 For native setup, install PostgreSQL and the Ruby in `.ruby-version`, then run `bundle install`, `bin/rails db:prepare` and `bin/rails server`.
 
@@ -40,7 +40,7 @@ Link PostgreSQL, enable HTTPS and set `APP_HOST` to the public hostname. Use `bi
 
 Set `MAIL_FROM` and `SMTP_ADDRESS` for email delivery over STARTTLS. Port 587 is the default. Configure `SMTP_PORT`, `SMTP_USERNAME` and `SMTP_PASSWORD` as needed.
 
-For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` and register `https://APP_HOST/auth/github/callback` as the callback. To accept profiles from other forge instances, set `FORGE_HOSTS`, for example `git.example.org=forgejo,lab.example.org=gitlab`. The software can be `github`, `gitlab`, `forgejo` or `gitea`. Push to the Dokku remote to build the app, run migrations and load the pledge.
+For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` and register `https://APP_HOST/auth/github/callback` as the callback. For ORCID sign-in, register a public API client under Developer Tools at `https://orcid.org` with the redirect URI `https://APP_HOST/auth/orcid/callback` and set `ORCID_CLIENT_ID` and `ORCID_CLIENT_SECRET`. To accept profiles from other forge instances, set `FORGE_HOSTS`, for example `git.example.org=forgejo,lab.example.org=gitlab`. The software can be `github`, `gitlab`, `forgejo` or `gitea`. Push to the Dokku remote to build the app, run migrations and load the pledge.
 
 ## License
 

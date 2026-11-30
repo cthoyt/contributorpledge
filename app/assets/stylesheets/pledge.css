@@ -423,6 +423,25 @@ nav {
     }
 }
 
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+}
+
+.inline-icon {
+    display: inline;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.4em;
+    vertical-align: -0.1em;
+}
+
+button:has(> .inline-icon) {
+    display: inline-flex;
+    align-items: center;
+}
+
 .identity {
     margin-block: 10px;
     padding: 20px;

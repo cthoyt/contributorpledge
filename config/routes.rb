@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   resources :signatories, only: %i[index show]
   resource :lookup, only: :show, controller: "lookups"
   get "sign-in", to: "sessions#new", as: :sign_in
-  get "auth/github/callback", to: "sessions#github"
+  get "auth/:provider/callback", to: "sessions#oauth", provider: /github|orcid/
   resource :session, only: :destroy
   resources :magic_links, only: :create do
     collection do

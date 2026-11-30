@@ -2,7 +2,7 @@ openapi: 3.1.1
 info:
   title: The Contributor Pledge API
   version: v1
-  description: Read the pledge and look up active signatures and verified forge identities.
+  description: Read the pledge and look up active signatures and verified profiles.
 servers:
   - url: /api/v1
 security: []
@@ -99,13 +99,13 @@ paths:
   /lookup:
     get:
       operationId: lookupSignature
-      summary: Check whether a forge account has an active signature
+      summary: Check whether a forge account or ORCID iD has an active signature
       description: Matches the host and case-insensitive username at the last recorded verification. See verified_at on the matching identity.
       parameters:
         - name: profile_url
           in: query
           required: true
-          description: HTTPS profile URL on a supported forge instance, with the username as the only path segment.
+          description: HTTPS profile URL on a supported forge instance or orcid.org, with the username or ORCID iD as the only path segment.
           schema:
             type: string
             format: uri
@@ -170,7 +170,7 @@ components:
           format: date-time
         identities:
           type: array
-          description: Verified forge profiles. A contributor may sign before verifying any profiles.
+          description: Verified forge profiles and ORCID iDs. A contributor may sign before verifying any profiles.
           items:
             $ref: '#/components/schemas/VerifiedIdentity'
     VerifiedIdentity:
@@ -184,7 +184,7 @@ components:
           type: string
         external_id:
           type: string
-          description: Stable account ID on this forge instance.
+          description: Stable account ID on this host. On orcid.org both this and username are the ORCID iD.
         profile_url:
           type: string
           format: uri
